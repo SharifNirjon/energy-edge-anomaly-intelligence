@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+notebooks/
+results/
+.git/
+.gitignore
+README.md
+
+# Keep the container context small; only the runtime assets are needed.

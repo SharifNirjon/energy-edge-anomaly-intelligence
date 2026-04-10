@@ -1,0 +1,59 @@
+"""
+Automated Kaggle authentication setup
+Run once: python setup_kaggle.py
+"""
+
+import os
+import json
+import platform
+
+def setup_kaggle_auth(api_token, username):
+    """
+    Set up Kaggle authentication
+    
+    Args:
+        api_token: Your Kaggle API token (e.g., KGAT_xxx)
+        username: Your Kaggle username
+    """
+    
+    # Determine OS and set path
+    system = platform.system()
+    if system == "Windows":
+        kaggle_dir = os.path.expanduser(r"~\.kaggle")
+    else:  # Mac/Linux
+        kaggle_dir = os.path.expanduser("~/.kaggle")
+    
+    # Create directory if it doesn't exist
+    os.makedirs(kaggle_dir, exist_ok=True)
+    print(f"✓ Kaggle directory: {kaggle_dir}")
+    
+    # Create kaggle.json
+    kaggle_json_path = os.path.join(kaggle_dir, "kaggle.json")
+    
+    credentials = {
+        "username": username,
+        "key": api_token
+    }
+    
+    # Write JSON
+    with open(kaggle_json_path, "w") as f:
+        json.dump(credentials, f)
+    
+    print(f"✓ kaggle.json created: {kaggle_json_path}")
+    
+    # Set permissions (Unix only)
+    if system != "Windows":
+        os.chmod(kaggle_json_path, 0o600)
+        print(f"✓ Permissions set to 600")
+    
+    print("\n✅ Kaggle authentication setup complete!")
+    print(f"\nYou can now run:")
+    print(f"  kaggle competitions list")
+    print(f"  kaggle datasets download -d <dataset-name>")
+
+if __name__ == "__main__":
+    # YOUR DETAILS HERE
+    USERNAME = "Sharif Nirjon"  # Change this to your Kaggle username
+    API_TOKEN = "KGAT_e5eeff8bd25f0f0290800d9191e21492"  # Your token
+    
+    setup_kaggle_auth(API_TOKEN, USERNAME)
