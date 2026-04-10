@@ -23,3 +23,14 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Keep these in case the remote template is reused
+.alcache/
+.alpackages/
+.snapshots/
+.output/
+*.app
+rad.json
+*.g.xlf
+*.flf
+TestResults.xml
